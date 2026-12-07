@@ -53,7 +53,7 @@
                                Foreground="{DynamicResource TitleBarMutedBrush}" />
 
                     <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,10,0">
-                        <Button Style="{StaticResource WindowButtonStyle}" Click="OnMinimizeClick" ToolTip="{loc:Loc Key='最小化到托盘'}">
+                        <Button Style="{StaticResource WindowButtonStyle}" Click="OnMinimizeClick" ToolTip="{loc:Loc Key='最小化'}">
                             <Path Data="{StaticResource IconMinimize}" Style="{StaticResource IconPath}"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                   Width="13" Height="13" />

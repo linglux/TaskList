@@ -49,7 +49,6 @@ public sealed class TrayService : IDisposable
             ContextMenuStrip = menu,
             Visible = true
         };
-        _notifyIcon.DoubleClick += (_, _) => show();
         _notifyIcon.MouseClick += (_, args) =>
         {
             if (args.Button == MouseButtons.Left) show();
@@ -75,7 +74,7 @@ public sealed class TrayService : IDisposable
         if (TaskRepository.GetSetting("TrayTipShown", "0") == "1") return;
         TaskRepository.SetSetting("TrayTipShown", "1");
         _notifyIcon.ShowBalloonTip(3200, LocalizationService.T("TaskList 已在后台运行"),
-            LocalizationService.T("关闭或最小化都会缩到托盘，双击图标即可回来。"), WinForms.ToolTipIcon.Info);
+            LocalizationService.T("关闭窗口会缩到托盘，单击图标即可回来；最小化仍保留在任务栏。"), WinForms.ToolTipIcon.Info);
     }
 
     public void Dispose()

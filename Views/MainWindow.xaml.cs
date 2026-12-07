@@ -48,9 +48,14 @@ public partial class MainWindow : Window
     [DllImport("user32.dll")]
     private static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFO lpmi);
 
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetForegroundWindow(IntPtr hwnd);
+
     private readonly MainViewModel _viewModel;
     private TrayService? _tray;
     private bool _reallyExit;
+    private WindowState _restoreWindowState = WindowState.Normal;
 
     public MainWindow()
     {
@@ -93,12 +98,21 @@ public partial class MainWindow : Window
 
     public void ShowFromTray()
     {
-        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        if (_reallyExit) return;
         if (!IsVisible) Show();
-        Activate();
-        Topmost = true;
-        Topmost = false;
+        if (WindowState == WindowState.Minimized) WindowState = _restoreWindowState;
+        ActivateFromTray();
+        // 托盘点击或菜单关闭后可能重新激活托盘窗口，待当前消息结束再请求一次前台激活。
+        Dispatcher.BeginInvoke(new Action(ActivateFromTray), DispatcherPriority.Input);
         _tray?.RefreshStatus();
+    }
+
+    private void ActivateFromTray()
+    {
+        if (_reallyExit || !IsVisible || WindowState == WindowState.Minimized) return;
+        Activate();
+        var hwnd = new WindowInteropHelper(this).Handle;
+        if (hwnd != IntPtr.Zero) SetForegroundWindow(hwnd);
     }
 
     public void Cleanup()
@@ -159,7 +173,7 @@ public partial class MainWindow : Window
     {
         MaximizeIcon.Data = (Geometry)FindResource(
             WindowState == WindowState.Maximized ? "IconRestore" : "IconMaximize");
-        if (WindowState == WindowState.Minimized) HideToTray();
+        if (WindowState != WindowState.Minimized) _restoreWindowState = WindowState;
     }
 
     private void OnTitleBarMouseDown(object sender, MouseButtonEventArgs e)

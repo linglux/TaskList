@@ -75,7 +75,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
     {
         ["TaskList · 专注今天"] = "TaskList · Focus on today",
         ["离线"] = "Offline",
-        ["最小化到托盘"] = "Minimize to tray",
+        ["最小化"] = "Minimize",
         ["最大化 / 还原"] = "Maximize / Restore",
         ["关闭到托盘"] = "Close to tray",
         ["今日进度"] = "Today's progress",
@@ -252,7 +252,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["快速添加任务"] = "Quick add task",
         ["退出 TaskList"] = "Exit TaskList",
         ["TaskList 已在后台运行"] = "TaskList is running in the background",
-        ["关闭或最小化都会缩到托盘，双击图标即可回来。"] = "Closing or minimizing hides TaskList in the tray. Double-click its icon to return.",
+        ["关闭窗口会缩到托盘，单击图标即可回来；最小化仍保留在任务栏。"] = "Closing hides TaskList in the tray; click its icon to return. Minimizing keeps it in the taskbar.",
         ["无法加载 TaskList 主图标。"] = "Cannot load the TaskList app icon.",
         ["这一块硬骨头，被你啃下来了。"] = "You tackled a tough one.",
         ["郑重记上一笔：今天很了不起。"] = "Make a note: you did great today.",

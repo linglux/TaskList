@@ -32,7 +32,7 @@ Stack: C#, WPF, and SQLite (`Microsoft.Data.Sqlite`), with WinForms for the syst
 - Choose a language under **Settings → Language**. Chinese is the default; changes apply immediately and are saved automatically.
 - Task titles, notes, and custom list names are not automatically translated.
 - **Today** shows open tasks created today, rather than tasks filtered by a due date.
-- Closing or minimizing the window hides the app in the system tray. Select **Exit TaskList** from the tray menu to quit.
+- Minimizing keeps the window in the taskbar. Closing hides it in the system tray; click the tray icon to restore and activate the window. Select **Exit TaskList** from the tray menu to quit.
 
 ## Local Data
 
