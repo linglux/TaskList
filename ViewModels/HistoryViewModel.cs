@@ -101,7 +101,7 @@ public sealed class HistoryViewModel : ObservableObject
     public void LoadLatest()
     {
         var dates = TaskRepository.GetCompletedDates();
-        SetDate(dates.Count > 0 ? dates[0] : DateTime.Today, resetSummary: true);
+        SetDate(dates.Count > 0 ? dates[0] : DateTime.Today);
     }
 
     public void Refresh()
@@ -114,15 +114,13 @@ public sealed class HistoryViewModel : ObservableObject
     {
         var target = _currentDate.AddDays(delta);
         if (target.Date > DateTime.Today) return;
-        SetDate(target, resetSummary: true);
+        SetDate(target);
     }
 
-    private void SetDate(DateTime date, bool resetSummary)
+    private void SetDate(DateTime date)
     {
         _currentDate = date.Date;
         LoadDay();
-        if (resetSummary) _summaryDate = _currentDate.AddDays(-1);
-        else if (_isSummaryVisible) _summaryDate = _currentDate.AddDays(-1);
         if (_isSummaryVisible) BuildSummary();
         NotifyDateProperties();
     }
@@ -139,7 +137,7 @@ public sealed class HistoryViewModel : ObservableObject
 
     private void OpenSummary()
     {
-        _summaryDate = _currentDate.AddDays(-1);
+        _summaryDate = DateTime.Today.AddDays(-1);
         IsSummaryVisible = true;
         BuildSummary();
     }
